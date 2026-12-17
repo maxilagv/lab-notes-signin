@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Notes — Sign in</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f4f5; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+  main { background: #fff; padding: 32px; border-radius: 12px; width: 340px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { color: #52525b; font-size: 14px; }
+  label { display: block; font-size: 13px; margin: 16px 0 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; border: 1px solid #d4d4d8; border-radius: 8px; }
+  button { margin-top: 16px; width: 100%; padding: 10px; font-size: 15px; border: 0; border-radius: 8px; background: #18181b; color: #fff; cursor: pointer; }
+  .hidden { display: none; }
+  #result { margin-top: 16px; font-size: 14px; }
+  small { color: #a1a1aa; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lab Notes</h1>
+  <p>Private test site for a security research lab. No real accounts.</p>
+
+  <form id="step-email" autocomplete="on">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <button type="submit">Continue</button>
+  </form>
+
+  <form id="step-code" class="hidden" autocomplete="on">
+    <p>We sent a 6-digit verification code to <b id="sent-to"></b>. Enter it to sign in.</p>
+    <label for="code">Verification code</label>
+    <input id="code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required>
+    <button type="submit">Verify</button>
+  </form>
+
+  <div id="result" class="hidden">
+    <p>Signed in. Code received by this site: <b id="got"></b></p>
+    <small id="when"></small>
+  </div>
+</main>
+<script>
+  // Solo laboratorio: muestra en pantalla el codigo que recibio el sitio. No lo manda a ningun lado.
+  const $ = (id) => document.getElementById(id);
+  $("step-email").addEventListener("submit", (e) => {
+    e.preventDefault();
+    $("sent-to").textContent = $("email").value;
+    $("step-email").classList.add("hidden");
+    $("step-code").classList.remove("hidden");
+    $("code").focus();
+  });
+  $("step-code").addEventListener("submit", (e) => {
+    e.preventDefault();
+    $("got").textContent = $("code").value;
+    $("when").textContent = new Date().toISOString();
+    $("step-code").classList.add("hidden");
+    $("result").classList.remove("hidden");
+  });
+</script>
+</body>
+</html>
